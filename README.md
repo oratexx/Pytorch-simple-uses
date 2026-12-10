@@ -19,6 +19,15 @@ Or use the provided requirements file:
 pip install -r requirements.txt
 ```
 
+> **No GPU needed.** Every script here is tiny and runs in a few seconds on CPU.
+> On Linux, `pip install torch` downloads the CUDA build, which pulls in several GB
+> of NVIDIA libraries. If you don't have an NVIDIA GPU, install the much smaller
+> CPU-only build instead:
+>
+> ```bash
+> pip install torch --index-url https://download.pytorch.org/whl/cpu
+> ```
+
 ## Scripts
 
 Run any script with `python <script path>`.
