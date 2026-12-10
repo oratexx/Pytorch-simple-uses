@@ -1,6 +1,9 @@
 import torch
 import torch.nn as nn
 
+# Fixed seed so the random initial weights (and the output) are the same every run
+torch.manual_seed(0)
+
 # Training data (r is squared first as input, then reshaped
 # into a list of lists because nn.Linear requires this format)
 r = torch.tensor([1.0, 2.0, 3.0, 4.0])
