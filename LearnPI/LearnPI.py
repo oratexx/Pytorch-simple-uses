@@ -12,19 +12,20 @@ for i in range(500):
     predicted_area = a * r**2
     error = ((predicted_area - actual_area)**2).mean()
 
+    # Print every 10 steps (before the update, so a, error and the
+    # prediction all come from the same moment)
+    if i % 10 == 0:
+        print(
+            f"Step {i:3d} | "
+            f"a = {a.item():.6f} | "
+            f"Error = {error.item():.6f} | "
+            f"Predicted area = {predicted_area.tolist()}"
+        )
+
     error.backward()
 
     with torch.no_grad():
         a -= 0.01 * a.grad
         a.grad.zero_()
-
-    # Print every 10 steps
-    if i % 10 == 0:
-        print(
-            f"Step {i+1:3d} | "
-            f"a = {a.item():.6f} | "
-            f"Error = {error.item():.6f} | "
-            f"Predicted area = {predicted_area.tolist()}"
-        )
 
 print("\nResult:", a.item())
